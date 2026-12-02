@@ -1,142 +1,129 @@
 ---
 name: evidence-bound-introduction
-description: >-
-  Use when asked to draft, revise, reorganize, add or verify citations for, translate,
-  or audit an academic Introduction and/or Related Work from supplied papers, notes,
-  manuscripts, or an output contract. Especially useful for research background,
-  method-route comparison, research-gap derivation, contribution statements, and
-  claim-citation alignment. Do not use for Methods/Results writing, general copyediting
-  without an Introduction/Related Work component, or literature summaries with no
-  writing, revision, or verification deliverable.
+description: Draft, revise, translate, or citation-audit an academic Introduction or Related Work section while preserving the task's exact output contract, permitted edit scope, scientific claim strength, and claim-to-source traceability. Use for introduction/related-work writing, related-literature comparison, research-gap derivation, contribution alignment, citation completion or repair, bilingual versions, and structured variants of those tasks. Do not use for standalone Methods/Results writing or unrelated copyediting.
 ---
 
 # Evidence-bound Introduction and Related Work
 
-Produce an editable manuscript whose factual claims, citations, research gap, and
-contributions can be checked against the supplied material. The writing task and its
-original output contract take precedence over every default below.
+Version 2.0.0. The governing rule is **task-shaped writing with bidirectional evidence reconciliation**. First determine what the case permits and requires; then produce only that deliverable. Do not force every case into a four-section full draft.
 
-## 1. Establish the contract and evidence boundary
+## Required inputs and output location
 
-1. Read `/input/task.md`, `/input/case.json`, and the actual supplied files. Inspect
-   PDFs or Office files themselves; never infer scientific content from filenames,
-   domain labels, abstracts alone when full text is available, or prior knowledge.
-2. Identify the requested action (draft, revise, restructure, complete citations,
-   translate, or audit), audience, language, length, section format, citation style,
-   required artifacts, `case_id`, and every original `output_contract` field and type.
-3. Inventory source identifiers, verified bibliographic metadata, full-text/abstract
-   availability, and usable page/section/table locators. Keep source facts, the current
-   authors' results, and your synthesis distinct. Do not silently resolve conflicts.
-4. Work under `/app/work`. Save all requested deliverables under `/app/output`. If the
-   contract gives no manuscript name, use `introduction_related_work.md`; if it gives
-   a name or editable format, follow it exactly and render required previews.
+When the standard harness layout exists, read `/input/case.json`, `/input/task.md`, and every referenced manuscript/source that is available. Work under `/app/work` and write final artifacts under `/app/output`.
 
-## 2. Save a usable partial result early
+Always preserve `case_id`. Inspect `output_contract` before drafting, including original top-level fields, nested `properties`, `required`, `type`, `items`, `enum`, and `additionalProperties`. Distinguish inline content from artifact paths. Never replace an object or array with a display string.
 
-Before detailed polishing, save a contract-shaped draft manuscript and
-`/app/output/result.json`. Preserve `case_id`, every original output-contract field,
-and each field's required type. Add `status`, `sources`, `uncertainty`, and
-`change_records`, or use existing contract fields that unambiguously carry those
-meanings. Update these files incrementally; auxiliary analysis must never displace the
-main manuscript.
+Save an honest contract-shaped partial result as soon as a usable main artifact exists. Keep `result.json` and every promised artifact synchronized through the final save.
 
-Use `success` only when all required artifacts are present and no material factual,
-citation, or format gap remains. Use `partial` for a usable deliverable with specified
-unresolved limits. Use `failed` when execution prevents a usable main deliverable.
-Distinguish missing input, unreadable input, unverifiable information, and tool failure.
+## 1. Compile a requirements profile
 
-## 3. Build the minimum evidence model
+Before extracting evidence, write a compact internal profile from the task wording, schema, and actual files:
 
-Read [writing-method.md](references/writing-method.md) when drafting, comparing,
-deriving a gap, aligning contributions, or checking claim strength.
+- actions: `draft`, `revise`, `citation_edit`, `citation_audit`, `translate`, `format`, or `audit`; compound tasks may have several;
+- modifiers: bilingual, structured, paragraph-limited, length-limited, section-limited, or multi-artifact;
+- exact language, paragraph/section organization, citation/reference style, filenames, editable formats, and preview requirements;
+- permitted edit scope and elements that must remain unchanged;
+- scientific elements explicitly required: background, comparison, gap, contributions, change log, or only a subset;
+- explicit requirements that the available evidence may not satisfy.
 
-For each cited work, record only what the available source supports:
+Do not infer a task mode from `case_id`, discipline labels, or filenames alone. Read [mode playbooks](references/mode-playbooks.md) for the applicable action. A one-paragraph request remains one paragraph even if the task also requires references.
 
-- stable citation key and verified authors, year, title, and venue/source;
-- source file plus page, section, table, or another precise locator;
-- problem setting, method/technical route, data or evaluation context where relevant;
-- findings with original qualifiers and key numbers needed by the manuscript;
-- explicitly stated limitations, separately from limitations inferred by your synthesis;
-- exact manuscript claim(s) the source supports.
+## 2. Inventory evidence once
 
-Never invent a DOI, author, year, result, quotation, limitation, or locator. Do not use
-an abstract to imply full-text verification. External lookup is optional, not a required
-pipeline: use it only when the task permits and supplied evidence is insufficient, match
-the record to the same work, and label what remains verified only at abstract/metadata
-level. Do not manufacture coverage of foundational or recent work absent from the
-allowed evidence base.
+Read the supplied manuscript first to establish current-work evidence, then read each needed related-work source. Do not require external search or DOI enrichment when the supplied evidence is sufficient.
 
-For the current manuscript, map each proposed contribution to its actual method,
-figure/table, experiment, analysis, or stated conclusion. An intended experiment,
-unshown ablation, or expected improvement is not an established result.
+Create a compact source catalog: source key, verified metadata, actual file, accessible content, and evidence level (`full_text`, `abstract_only`, `bibliographic_only`, or `current_work`). A title or abstract is not permission to invent methods, numerical results, limitations, or field-wide novelty.
 
-## 4. Draft by argument, not by paper summary
+For each proposition selected for writing, record one claim-ledger row:
 
-Unless the requested genre forbids headings, make four functions easy to identify and
-connect; they may be paragraphs within the required Introduction/Related Work sections
-rather than extra headings.
+`claim ID | manuscript anchor/short proposition | claim type | source key + exact locator | direct/inferred/partial/unsupported | qualifier or repair`
 
-1. **Research background:** establish the concrete problem, technical constraints, and
-   present significance through cited findings, not generic importance claims.
-2. **Related work:** group by problem formulation, method/technical route, or evaluation
-   setting. Compare works within shared dimensions and state trade-offs and conditions;
-   do not concatenate one-summary-per-paper paragraphs or use chronology as the default.
-3. **Research gap:** derive the gap from shared limitations, uncovered conditions, or
-   conflicting findings in the cited evidence. Mark the synthesis as an inference where
-   appropriate, then state how this study addresses that specific gap. Avoid universal
-   novelty claims unless the evidence warrants them.
-4. **Contributions:** give a small set of concrete, checkable statements corresponding
-   to actual methods and results. Preserve scope, comparators, metrics, and qualifiers;
-   do not turn an implementation detail into an unsupported conceptual advance.
+Separate related-literature evidence, current-work evidence, gap inference, and editing operations. Use exact page/section/table locators where available. Retain conflicts and adverse evidence that affect claim strength.
 
-Place citations immediately after the particular claims they support. Ensure every
-reference cited in the manuscript resolves to one evidence record and every evidence
-record used in the manuscript has matching metadata. Use the requested citation and
-reference style; do not impose a style when none is requested.
+Use [writing and synthesis method](references/writing-method.md) for comparison dimensions, bounded gap derivation, contribution alignment, citation support, and claim strength. Keep the ledger claim-centric: later grouping, gap, and contribution notes reference claim IDs instead of retelling every source.
 
-For revision, preserve supported text, the requested voice, and formatting; record
-substantive original-to-revised changes and reasons. For bilingual output, align
-paragraphs, claims, numbers, qualifiers, and citation keys across languages without
-introducing new facts. For a structured-writing task, preserve the requested structure
-rather than forcing a prose template.
+## 3. Plan the argument, then save the main artifact
 
-## 5. Deliver evidence and boundaries
+For a full draft, make a short argument plan before prose: problem/setting → grouped routes and shared comparison dimensions → bounded gap → current response and evidence-supported contributions. Give each fact one primary rhetorical role; later paragraphs should synthesize rather than repeat it.
 
-Unless the original contract specifies other files, retain:
+For revision or citation tasks, plan the smallest sufficient edits instead. For structured tasks, populate the requested schema directly. Do not create `introduction_related_work.md` unless it is requested or is an appropriate main artifact for a prose task.
 
-- `introduction_related_work.md`: clean, editable main manuscript, without audit notes
-  or unresolved-placeholder clutter;
-- `evidence.md`: compact claim-source mapping, grouping rationale, gap derivation, and
-  contribution-evidence alignment, with concrete locators;
-- `change_records.md` for revision/translation tasks, or equivalent structured entries
-  in `result.json` when the contract requires a single artifact;
-- `result.json`: original contract fields plus honest status, source list, specific
-  uncertainties, and change records.
+When the output contract declares evidence or a claim ledger, save `evidence.md` (or the requested filename). A clean manuscript and its audit apparatus must remain separate.
 
-Keep known gaps out of factual prose. If a needed claim cannot be supported, remove it,
-rewrite it as a clearly bounded author hypothesis when the genre allows, or leave a
-specific human-confirmation item outside the clean manuscript and set `partial` when
-material. Report conflicts and unresolved metadata explicitly rather than choosing the
-most convenient value.
+### Clean-manuscript rules
 
-## 6. Audit after the main manuscript is safe
+Unless inline audit annotations are explicitly requested:
 
-Read [runtime-and-usage.md](references/runtime-and-usage.md) for invocation, output,
-failure, and self-check details. Perform a manual pass first:
+- use the requested citation style, otherwise preserve the manuscript's established style; use one simple consistent fallback when none exists;
+- keep local filenames, page/section locators, claim IDs, status language, and workflow explanations out of the manuscript;
+- put source locators and unavailable-metadata notes in the evidence/result artifacts, not in citation strings;
+- keep substantive scientific qualifications in the manuscript, such as the actual evaluation condition or population;
+- do not insert TODOs, fabricated bibliographic fields, or generic research-gap prose;
+- do not add headings, contributions, or a reference list that the task did not request.
 
-- requested genre, audience, language, length, files, and original contract are matched;
-- background, grouped comparison, evidence-derived gap, contributions, and citations
-  are all present when required by the task;
-- each factual claim and number has adequate support and calibrated strength;
-- grouping, gap logic, and contribution mappings are independently inspectable;
-- no unsupported metadata, orphan citations, copied examples, secrets, or placeholders
-  remain; all material uncertainties are specific and visible.
+For Related Work, group compatible works by method, mechanism, or comparison dimension. Prefer multiple works synthesized in the same paragraph over one-paper-per-paragraph summaries. Do not force mutually incompatible works into a route merely to satisfy a template.
 
-Then, if Python is available, optionally run the standard-library audit script from the
-loaded Skill directory; see the usage reference for the exact command. It supplements,
-not replaces, scientific review. If it is unavailable or fails, perform the equivalent
-manual checks, record the limitation, and keep the valid main deliverables.
+## 4. Reconcile in both directions
 
-Finish only when the editable main result and `result.json` agree, source mappings are
-traceable, status reflects unresolved limits, and all output files are under the
-required output directory.
+### Forward: manuscript to evidence
+
+For every atomic external fact, number, quotation, gap assertion, and current-paper contribution:
+
+1. locate its manuscript sentence and corresponding claim row;
+2. verify the exact source and locator;
+3. classify support as direct, bounded inference, partial, or unsupported;
+4. preserve subjects, conditions, comparator, metric, polarity, units, and hedges;
+5. place the citation beside the proposition it supports;
+6. map contributions to current-work methods, analyses, figures, tables, or results—not to another paper's findings;
+7. repair unsupported or overstrong text before finalization.
+
+Ordinary transitions need no evidence row.
+
+### Reverse: evidence to manuscript
+
+Check that:
+
+- every in-text citation resolves to a reference and evidence row;
+- every reference is cited, unless an intentionally uncited bibliography was requested;
+- every required source is used or has a concise exclusion reason;
+- every selected evidence row is used or explicitly marked unused;
+- every requested comparison/gap/contribution is present and evidence-bounded;
+- every limitation or conflict that changes claim strength is reflected in the text or has a documented reason for omission;
+- bilingual versions contain the same claims, numbers, qualifiers, citations, and paragraph order, or document an authorized structural change.
+
+Reverse reconciliation is not citation dumping. Exclude irrelevant, duplicate, metadata-only, or unverifiable sources with reasons. After moving, shortening, or translating a sentence, repeat the forward check for that sentence.
+
+## 5. Status and result semantics
+
+Use the contract's status vocabulary when specified; otherwise use `success`, `partial`, or `failed` consistently.
+
+- `success`: every explicit task requirement is fulfilled, all required artifacts exist, and no delivered claim remains knowingly unsupported or overstrong. Non-blocking source/study limitations may remain in `uncertainty`.
+- `partial`: a usable main artifact exists but at least one explicit requirement is unmet or materially compromised. Name the unmet requirement specifically.
+- `failed`: execution prevented any usable main artifact.
+
+Do not equate every disclosed limitation with `partial`; do not call a saved but incomplete deliverable `success`.
+
+Keep `sources` limited to scientific materials actually used, with verified metadata, locator, and evidence level where permitted. `change_records` describe substantive content/citation changes: a draft normally needs one concise creation record; a revision records meaningful `before → after`, reason, and evidence. Routine file saves and status transitions are not change records.
+
+Preserve all original contract fields and types. If a strict schema forbids an otherwise customary provenance field, keep the result schema-valid, put traceability in a permitted artifact, and record the contract conflict rather than inventing aliases. Artifact paths must be relative when required and resolve to real files.
+
+## 6. Final quality gates
+
+Before completion, verify:
+
+- exact task mode, language, length, paragraph/section count, filenames, formats, and permitted edit scope;
+- correct, sufficient, complete writing rather than generic fluency;
+- grouped comparison and one bounded reasoning chain from literature to gap to current response where those elements are requested;
+- no fabricated fact, quotation, author, year, venue, DOI, experiment, result, novelty claim, or completed operation;
+- citation/reference bidirectional resolution and adjacent proposition-level support;
+- current-work claims supported by current-work evidence;
+- clean standalone prose with no audit leakage or unnecessary repetition;
+- a complete, schema-valid `result.json`, synchronized artifacts, and honest uncertainty/change records.
+
+Read [runtime, dependencies, exceptions, and audit usage](references/runtime-and-usage.md) before finalizing. Run the optional standard-library structural audit, then manually inspect the main artifact and unresolved warnings. A structural pass is not scientific certification.
+
+## Efficiency and fallback
+
+Parse the contract and mode once, read each needed source once, maintain one claim ledger, and perform one full reconciliation followed by targeted repairs. Save a usable draft before deep polishing and reserve the final portion of the runtime for reconciliation and saving. Avoid repeated wholesale regeneration.
+
+If a parser or optional tool fails, try an available fallback once and record the limitation. If no usable scientific source exists, do not manufacture a generic manuscript: save an honest partial/failed result and identify exactly what is missing.

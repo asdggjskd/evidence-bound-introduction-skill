@@ -1,130 +1,60 @@
-# 最小调用示例（全部为合成材料）
+# Minimal synthetic v2 example
 
-本示例仅说明接口与完整流程。以下论文、作者、结果和文件均为虚构，不是正式案例、
-真实科研结论或可引用文献。
+All works, values, and requirements below are synthetic. This example tests task shape and traceability; it is not domain knowledge or an official case.
 
-## 1. 合成输入
+## Task
 
-`task.md`：
+Write exactly two paragraphs of Introduction/Related Work prose in Chinese, followed by a numeric reference list. Compare the two supplied routes, state only a bounded gap for the supplied corpus, and align contributions with the current-work note. Produce a manuscript, one compact evidence ledger, and `result.json`. No DOI or external metadata completion is requested.
 
-```text
-依据 /input 中的两份相关研究和当前研究底稿，撰写中文引言与相关工作。
-须包含研究背景、按方法路线组织的比较、研究空白和贡献，保留具体来源定位。
-输出可编辑 Markdown、证据映射和 result.json。
-```
+## Supplied evidence
 
-`case.json`：
+- Source S1, full synthetic note: route A reports an improvement over its baseline under condition X; cost was not measured; evaluation under real conditions was not performed.
+- Source S2, full synthetic note: route B reports faster inference under condition Y; it explicitly retains a coverage limitation.
+- Current-work note C0: method M is implemented; an ablation on synthetic data is reported; no real-data evaluation is present.
 
-```json
-{
-  "case_id": "syn-intro-001",
-  "output_contract": {
-    "type": "object",
-    "required": ["manuscript", "sources", "status"],
-    "properties": {
-      "manuscript": {"type": "string"},
-      "sources": {"type": "array"},
-      "status": {"type": "string"}
-    }
-  }
-}
-```
+The source notes provide titles but no authors, year, venue, or DOI. Those fields must remain absent rather than guessed.
 
-`syn_route_a.txt`：
+## Main manuscript: two prose paragraphs
 
-```text
-[SYN1] A. Example、B. Sample，2023，《Route A Study》，Synthetic Journal。
-第 2 节：在合成条件 X 下，路线 A 使用机制 M1；与合成基线 B0 相比，指标 Q 提高 2 个单位。
-第 5 节：作者指出该结果仅在条件 X 下验证，尚未评价条件 Y。
-```
+在合成条件 X 与 Y 下，路线 A 和路线 B 分别体现了不同的优化取向。路线 A 相对其基线取得改进，但所供结果限于条件 X，且未报告成本[1]；路线 B 在条件 Y 下提高了推理速度，同时保留覆盖范围限制[2]。因此，这两项工作不能被概括为已经在真实场景中同时解决性能、成本与覆盖问题。
 
-`syn_route_b.txt`：
+就本例所供语料而言，可将未解决问题限定为：现有结果分别受评价条件或覆盖范围约束，尚不能据此推断真实场景中的综合表现。本文采用方法 M，并给出合成数据上的消融分析；这些证据支持对方法行为的条件化分析，不支持真实数据有效性或成本优势的主张[3]。
 
-```text
-[SYN2] C. Example，2024，《Route B Study》，Synthetic Proceedings。
-第 3 节：路线 B 使用机制 M2，并在条件 X 与 Y 下采用数据集 D1 评价。
-第 4 节：在条件 Y 下观察到指标 Q 的改善；第 6 节指出计算成本高于路线 A。
-```
+## References
 
-`current_study.txt`：
+[1] Synthetic route A note. Supplied full-text synthetic material.
+[2] Synthetic route B note. Supplied full-text synthetic material.
+[3] Current-work synthetic note. Supplied method and ablation material.
 
-```text
-当前研究构建方法 M3，联合使用 M1 与 M2。表 1 在合成数据集 D2 上比较 M3 与 B0，
-报告指标 Q 提高 1 个单位；尚未评价计算成本，也未在真实数据上验证。
-```
+Local paths, section locators, and evidence IDs do not appear in the clean manuscript. They remain in the ledger.
 
-## 2. 调用方式
+## Compact evidence ledger
 
-```text
-Use the evidence-bound-introduction Skill to complete /input/task.md. Read the actual
-case and source files, save the manuscript and evidence mapping under /app/output, and
-preserve the original output_contract in /app/output/result.json.
-```
+Source catalog:
 
-不需要安装依赖或运行固定脚本。主稿和合同形状的 `result.json` 应先保存，再执行证据与
-格式核对；可按需运行 `scripts/audit.py`。
+| key | verified identity | access | level |
+|---|---|---|---|
+| S1 | Synthetic route A note | supplied note, results and limitations sections | full_text |
+| S2 | Synthetic route B note | supplied note, results and limitations sections | full_text |
+| C0 | Current-work synthetic note | supplied method and ablation sections | current_work |
 
-## 3. 示意主产物（合成）
+Claim ledger:
 
-`introduction_related_work.md`：
+| ID | manuscript anchor / proposition | type | locator | support | qualifier or repair |
+|---|---|---|---|---|---|
+| L1 | paragraph 1: A improves over baseline | external fact | S1 results | direct | condition X only |
+| L2 | paragraph 1: A has no cost result | source boundary | S1 limitations | direct | do not infer high cost |
+| L3 | paragraph 1: B is faster with limited coverage | external fact | S2 results and limitations | direct | condition Y only |
+| G1 | paragraph 2: bounded corpus gap | gap inference | L1–L3 | inferred | supplied corpus only |
+| C1 | paragraph 2: method M is used | current work | C0 method | direct | no novelty claim |
+| C2 | paragraph 2: synthetic ablation is reported | current work | C0 ablation | direct | no real-data claim |
 
-```markdown
-## 引言与相关工作
+Gap chain: `L1–L3 → bounded condition/coverage limitation → M plus synthetic ablation → C1/C2`. No separate source-by-source retelling is needed.
 
-现有合成材料围绕条件 X 与 Y 下的指标 Q 展开。路线 A 通过机制 M1 改善条件 X 下的
-指标 Q，但其作者仅报告了该条件下的验证，并明确指出条件 Y 尚未评价[SYN1]。这一结果
-说明机制 M1 在限定条件下有效，但不能据此推断其跨条件适用性。
+## Result semantics
 
-路线 B 采用机制 M2，并在条件 X 与 Y 上使用数据集 D1 进行评价，其中条件 Y 下的指标 Q
-亦有改善；与此同时，作者报告其计算成本高于路线 A[SYN2]。因此，两条路线在所供材料中
-呈现出适用范围与计算成本之间的不同取舍，而非简单的优劣关系。
+`status` is `success`: exactly two prose paragraphs, references, comparison, bounded gap, and aligned contributions were delivered. The absence of real-data evaluation is a disclosed scientific boundary, not an unmet requirement of this synthetic task.
 
-综合上述两项研究，在各自评价设定下同时利用 M1 与 M2 的效果仍缺乏证据。本文据此构建
-联合方法 M3；合成数据集 D2 上，M3 相对基线 B0 的指标 Q 提高 1 个单位。该结果仅支持
-M3 在 D2 与当前比较设定下有效，尚不能说明其计算成本或在真实数据上的表现。
-```
+`uncertainty` may state that bibliographic fields and real-data results were not supplied. It must not claim these are completed. `change_records` contains one concise creation record, not separate file-save or status-transition events.
 
-## 4. 示意证据映射（合成）
-
-`evidence.md`：
-
-```markdown
-| citation_key | metadata | locator | route/finding | supports |
-|---|---|---|---|---|
-| SYN1 | A. Example、B. Sample（2023），Route A Study，Synthetic Journal | syn_route_a.txt，第 2、5 节 | 路线 A；条件 X 下 Q 提高 2 个单位；作者声明未评价 Y | 第 1 段全部事实性论断 |
-| SYN2 | C. Example（2024），Route B Study，Synthetic Proceedings | syn_route_b.txt，第 3、4、6 节 | 路线 B；X/Y 下评价；Y 下 Q 改善；成本高于 A | 第 2 段全部事实性论断 |
-
-分组依据：机制路线 M1 与 M2；共同比较维度为评价条件和计算成本。
-空白推导：SYN1 的未评价条件与 SYN2 的跨条件评价、成本限制共同界定了证据边界；“联合
-M1 与 M2 的效果仍缺乏证据”仅限所供两项研究，不构成“从未有人研究”的断言。
-贡献对照：M3 的构建对应 current_study.txt 的方法底稿；Q 提高 1 个单位对应表 1；
-未评价成本与真实数据，因此不作相关贡献声明。
-```
-
-## 5. 示意结构化结果（合成）
-
-`result.json`：
-
-```json
-{
-  "case_id": "syn-intro-001",
-  "manuscript": "introduction_related_work.md",
-  "sources": [
-    {"citation_key": "SYN1", "file": "syn_route_a.txt", "locator": "第 2、5 节"},
-    {"citation_key": "SYN2", "file": "syn_route_b.txt", "locator": "第 3、4、6 节"},
-    {"citation_key": "CURRENT", "file": "current_study.txt", "locator": "方法底稿、表 1"}
-  ],
-  "status": "success",
-  "uncertainty": [
-    "计算成本与真实数据表现未由当前材料评价，因此未形成相应贡献论断。"
-  ],
-  "change_records": [
-    {"type": "draft", "summary": "按 M1/M2 路线组织比较，并将空白限定于所供材料。"}
-  ],
-  "evidence": "evidence.md"
-}
-```
-
-该示例中的 `success` 仅表示合成合同的必需产物齐备且已知边界已披露，不表示真实论文的
-文献覆盖或科学结论已经得到外部验证。若任务要求对计算成本作出结论，则现有材料不足，
-状态应改为 `partial`，并明确所需补充证据。
+If the same task explicitly required author–year citations or DOIs, the unchanged evidence would instead produce `partial`, because those explicit requirements could not be met from the supplied metadata.

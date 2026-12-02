@@ -1,111 +1,97 @@
-# Writing and verification method
+# Writing and synthesis method
 
-This reference defines the reusable reasoning behind the Skill. It supplies no
-field-specific facts and must not be cited as a scientific source.
+This reference defines evidence semantics. Task mode and output shape are governed by `SKILL.md` and `mode-playbooks.md`.
 
-## Evidence record
+## Source catalog and compact claim ledger
 
-Use one record per work or, when necessary, per distinct source location. A compact
-Markdown table is sufficient for a small corpus; use subsections when cells would become
-unreadable.
+A source catalog establishes identity and access, not scientific findings:
 
-| Field | Required content |
-|---|---|
-| `citation_key` | Stable key actually used in the manuscript |
-| `metadata` | Verified authors, year, title, venue/source; DOI only when confirmed for this work |
-| `locator` | Real filename plus page/section/table/figure; state abstract-only when applicable |
-| `problem_setting` | Studied task, conditions, population/system, or assumptions relevant to the claim |
-| `route` | Method family or technical approach, expressed in the source's terminology |
-| `evaluation` | Data, comparator, metric, or analysis needed to interpret the finding |
-| `finding` | Faithful paraphrase with original qualifiers and necessary values |
-| `source_limit` | Limitation stated by the source, with locator; empty when none is stated |
-| `inferred_limit` | Your bounded inference, explicitly labeled and justified |
-| `supports` | Manuscript paragraph/claim identifier(s), not merely a section name |
+| key | verified metadata | actual file | accessible content | evidence level |
+|---|---|---|---|---|
+| S1 | only fields verified in the same work | supplied path | pages/sections actually read | full_text / abstract_only / bibliographic_only |
+| C0 | current manuscript or notes | supplied path | relevant sections/tables | current_work |
 
-A citation supports only the proposition established at its locator. Adjacent citations
-do not make an unsupported clause valid. When one sentence contains several factual
-propositions, ensure the cited source(s) collectively support all of them or split the
-sentence.
+Use one claim-centric ledger instead of repeating each source in several tables:
 
-## Compare technical routes on common dimensions
+| claim ID | manuscript anchor / short proposition | type | source + exact locator | support | qualifier or repair |
+|---|---|---|---|---|---|
+| L1 | related-work proposition | external fact | S1, section/table/page | direct / partial / unsupported | condition or citation repair |
+| G1 | bounded gap proposition | gap inference | L1, L3 | inferred | evidence boundary |
+| C1 | current-work contribution | current work | C0, section/table/figure | direct / partial | permitted claim strength |
+| E1 | revision or citation operation | edit | original sentence + source | operation | before/after or unresolved |
 
-Select two to five routes that explain the actual research problem. The materials may
-suggest groupings such as model family, physical mechanism, data regime, supervision,
-computational strategy, intervention, or observational design; do not force machine-
-learning terminology onto other research types.
+Locators and claim IDs stay in this ledger, not in a clean manuscript unless explicitly requested. Grouping notes, gap chains, and contribution maps cite claim IDs instead of duplicating source summaries.
 
-For each route, identify the shared comparison dimensions that matter to the gap, for
-example assumptions, applicable conditions, data/evaluation, computational or experimental
-cost, and demonstrated limitation. Then synthesize across works. A useful related-work
-paragraph normally performs four operations:
+## Related-work synthesis
 
-1. defines the route and the problem it addresses;
-2. compares representative works on one or more common dimensions, with citations at
-   the specific claims;
-3. states what the evidence establishes and where conditions or conclusions differ;
-4. ends with the unresolved issue that motivates the next route or the research gap.
+First choose defensible groups from actual similarities: route, mechanism, data modality, objective, evaluation setting, or application constraint. Then select dimensions that distinguish the works within a group:
 
-Do not infer that a method lacks a property merely because a paper does not mention it.
-Use wording such as “the supplied studies do not establish … under …” when coverage is
-limited to the supplied corpus.
+- method/mechanism and assumptions;
+- data, population, task, and evaluation conditions;
+- strengths supported by results;
+- explicit limitations and trade-offs;
+- reproducibility or applicability evidence when actually reported.
 
-## Derive the research gap
+Prefer comparative sentences that explain how works differ and why the difference matters. Do not synthesize an equivalence that the sources do not support. If works are too heterogeneous, use a short sequence of precise summaries instead of an artificial route table.
 
-Complete a short chain before writing the gap paragraph:
+A fact should have one primary rhetorical role. A later gap paragraph may refer to the synthesized limitation but should not repeat all numerical results already presented in the comparison.
 
-`cited findings/limits → cross-work synthesis → unresolved condition or conflict →
-specific response in the current study → evidence that the response exists`
+## Gap logic
 
-The synthesis is an author inference unless a source explicitly states it. Keep the
-inference bounded by the works and conditions reviewed. Do not equate “not discussed in
-these papers” with “never studied”. When the materials do not establish a gap, say what
-additional evidence is needed and set the appropriate partial status rather than
-manufacturing novelty.
+Use this bounded chain:
 
-Conflicting results are not automatically a gap. First check whether differences in
-setting, comparator, data, metric, implementation, or experimental conditions explain
-the disagreement. Preserve material qualifiers and unfavorable results.
+`related-work claim IDs → common limitation or unresolved difference → inference label and boundary → current-work response → current-work evidence`
 
-## Align contributions with current-paper evidence
+The first two elements belong to the cited literature. The inference and proposed response are not source facts and must be labeled by strength and grammar, not by decorative disclaimers.
 
-Use one row per proposed contribution:
+Permitted gap types include an explicit source limitation, an explicit conflict, or a bounded inference about the supplied corpus. `Abstract_only` and `bibliographic_only` sources do not establish absent experiments, failure, cost, or clinical superiority. Absence from a supplied excerpt is not proof of absence from the field.
 
-| Contribution candidate | Current-paper evidence | Permitted statement | Excluded overclaim |
-|---|---|---|---|
-| Concrete method/design/theoretical element | Section/equation/algorithm locator | What is actually constructed or derived | Unshown superiority or generality |
-| Demonstrated empirical result | Figure/table/result locator | Observed effect with comparator, metric, scope, and qualifier | Expected or selective results |
-| Analysis/resource/other contribution | Actual supplied artifact or analysis | Verifiable content and intended use | Availability, completeness, or impact not shown |
+If no supported gap exists, omit it when optional or report the unmet requirement when mandatory. Never use universal novelty wording such as “首次”, “fill the blank”, or “no study has” without systematic evidence.
 
-A method contribution need not claim a numerical improvement. An empirical contribution
-must not be stronger than the reported comparison. If the supplied excerpt omits a
-figure, control, or experimental detail needed to settle claim strength, flag that
-specific gap instead of assuming it exists.
+## Current-work contribution alignment
 
-## Calibrate academic language
+For each proposed contribution, identify the current-work artifact that proves it: method description, analysis, figure, table, experiment, or reported result. Record:
 
-Use established-result verbs for observations established in the material, preliminary
-verbs for preliminary evidence, and prospective verbs for expected benefits. Mark an
-inference once where it enters and carry its scope through later statements. Avoid
-“revolutionary”, “first”, “fills the blank”, “proves”, and similar claims unless the
-provided evidence directly warrants them.
+`contribution sentence | current-work locator | evidence actually present | permitted strength | unsupported expansion removed`
 
-For formal Chinese, use impersonal constructions such as “本文” or “本研究”, full-width
-punctuation, parallel technical phrasing, and 顿号 for enumerations. Define nonstandard
-abbreviations at first use while retaining established Latin-script terms. Write
-connected academic paragraphs in the manuscript rather than converting the argument
-into checklists. For English, use the target venue's conventions and preserve the
-source's hedges and scope. Translation changes expression, not evidentiary strength.
+Do not turn another paper's result into the current paper's contribution. Do not convert a design goal into a demonstrated advantage, a planned analysis into a completed experiment, or an unreported evaluation into a performance claim.
 
-## Final cross-check
+A contribution may describe what the study does without claiming superiority. Superiority requires a valid comparator and reported evidence; novelty requires evidence beyond an author's optimistic phrasing.
 
-Read the clean manuscript independently from the notes and test these relationships:
+## Claim strength and numerical fidelity
 
-- every key background assertion has a supporting citation;
-- every route has a stated grouping basis and at least one cross-work comparison when
-  the corpus contains multiple relevant works;
-- every gap clause traces to cited limits or is visibly labeled as a bounded inference;
-- every contribution has current-paper evidence and no stronger wording elsewhere;
-- every in-text citation resolves to matching metadata, and every listed reference is
-  cited unless the requested bibliography format explicitly includes uncited works;
-- no key unfavorable result, limitation, or unresolved conflict has been omitted to make
-  the narrative appear stronger.
+Use the wording justified by the evidence:
+
+- direct observation: `shows`, `reports`, `demonstrates` only within the actual conditions;
+- preliminary evidence: explicitly retain the source's preliminary qualifier;
+- inference: mark it as an inference or bounded synthesis once, without presenting it as a source quotation;
+- prospect: `may`, `could`, or `is expected to` where no completed result is supplied.
+
+Preserve subject, population, dataset, condition, comparator, metric, units, direction, and uncertainty. Do not silently convert percentages, change comparators, or generalize from one condition to all conditions. Keep an adverse or null result when it changes the conclusion.
+
+Quotations must be exact and short. Paraphrases must not be placed in quotation marks. A citation beside one clause does not automatically support every clause in a compound sentence.
+
+## Citation and metadata integrity
+
+For each citation, verify proposition-level support, not topical similarity. For each reference, verify metadata from the same work. Never guess authors, year, title, venue, DOI, URL, volume, or pages. If required metadata is unavailable, omit only the unavailable field when the style permits and disclose the unmet requirement externally; otherwise use `partial`.
+
+Maintain these bidirectional checks:
+
+- in-text citation → reference entry → claim row → exact source locator;
+- reference entry → at least one in-text citation, unless an uncited bibliography was requested;
+- supplied required source → used claim row or concise exclusion reason;
+- selected claim row → manuscript use or explicit unused/excluded reason.
+
+Do not cite every supplied item mechanically. Record exclusions for irrelevant, duplicate, metadata-only, or unverifiable materials. Do not hide a conflicting source merely because it weakens the intended argument.
+
+## Bidirectional repair after editing
+
+Revision, condensation, and translation can detach a qualifier or citation even when individual sentences remain grammatical. After each substantive pass:
+
+1. recheck changed sentences forward against the claim ledger;
+2. recheck the full artifact for unresolved and orphan citations;
+3. compare bilingual claim/citation sets when applicable;
+4. confirm that clean prose contains no evidence-audit commentary;
+5. record only substantive repairs in `change_records`.
+
+The final standalone read must make sense without opening the evidence ledger. The ledger supplies verification, not missing scientific context.

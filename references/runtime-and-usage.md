@@ -1,119 +1,91 @@
-# Runtime, usage, and limits
+# Runtime, dependencies, exceptions, and audit usage
 
-## Purpose and scope
+Skill version 2.0.0.
 
-The Skill drafts, revises, translates, or audits Introduction/Related Work prose while
-keeping claims, citations, gap reasoning, and contributions traceable to supplied
-research material. It is applicable across research disciplines and for Chinese,
-English, or bilingual deliverables, subject to the Agent's language ability and the
-available sources. It does not generate Methods/Results sections as a standalone task,
-perform general copyediting without the target sections, or replace expert judgment
-about literature completeness.
+## Invocation
 
-Version: 1.0.0. Runtime dependencies: none beyond an Agent able to read the supplied
-materials and write files. The optional auditor uses only the Python standard library.
-No network service, API key, personal path, external citation database, or prewritten
-case answer is required. Maintain the Skill by editing its working copy, checking the
-frontmatter and relative links, rerunning the synthetic example, and testing the auditor
-against both valid and missing-field results.
+Invoke this Skill for drafting, revising, translating, formatting, or citation-auditing an Introduction or Related Work section. Compound requests may combine modes. The explicit task and output schema determine the deliverable; a full prose draft is not the default for every case.
 
-## Challenge invocation
+Do not trigger for standalone Methods/Results writing, unrelated copyediting, or a request with no academic Introduction/Related Work component.
 
-The evaluator installs this directory at `/skills/weekly-skill`. A typical triggering
-request is “Write the Introduction and Related Work from the supplied papers and return
-the contracted editable files and `result.json`.” The Agent then follows `SKILL.md`;
-there is no mandatory script pipeline.
+## Standard harness layout
 
-Inputs:
+When present:
 
-- `/input/task.md`: task, audience, style, language, format, and artifact requirements;
-- `/input/case.json`: input identifier, original `output_contract`, and case-specific
-  fields;
-- other files actually present under `/input`: source papers, fact sheets, manuscripts,
-  bibliographies, figures, tables, or related artifacts.
+- read `/input/case.json`, `/input/task.md`, and referenced source files;
+- use `/app/work` for intermediate notes;
+- write the main artifact, requested evidence/ledger artifacts, and `result.json` under `/app/output`.
 
-Outputs:
+The installed Skill is normally `/skills/weekly-skill`, but no workflow depends on that absolute path. Use paths relative to the Skill directory for references and the optional auditor.
 
-- all contract-required editable artifacts under `/app/output`;
-- `/app/output/result.json`, preserving `case_id` and every original contract field and
-  type, with honest status, sources, uncertainty, and change records;
-- when no alternative is specified, `introduction_related_work.md`, `evidence.md`, and,
-  for revision/translation, `change_records.md`;
-- real PDF/PNG previews whenever editable Office, slide, or diagram outputs are requested.
+## Dependencies
 
-Intermediate notes and audit output belong under `/app/work`. Save the main manuscript
-and contract-shaped `result.json` before investing in detailed audit work. The 900-second
-budget favors one evidence-building pass, one complete draft, and one focused correction
-pass over repeated rewriting or exhaustive external searching.
+No package installation, network access, external search, or mandatory script pipeline is required. The workflow depends on the agent reading the task and actual sources, then producing and reconciling the requested artifacts.
 
-## Ordinary local invocation
+Use an available PDF/Markdown/Office parser when necessary. If one parser fails, an available alternative may be tried once. Record inaccessible pages, abstract-only evidence, missing metadata, and unavailable optional previews. Do not spend the writing budget on dependency installation when a readable supplied representation exists.
 
-Supply the equivalent task file, case JSON, and source documents using the paths of the
-local environment; do not create `/input` or `/app/output` assumptions on a user's machine
-unless requested. Ask the Agent to use this Skill and identify the desired output
-directory. The same evidence and status rules apply, while user-specified filenames and
-formats override the challenge defaults.
+`scripts/audit.py` uses only the Python standard library. Run it with UTF-8 mode when the host locale is uncertain.
 
-A complete synthetic input, invocation, and illustrative output is provided in
-[minimal-synthetic.md](../examples/minimal-synthetic.md). It is an interface example,
-not a formal test case or scientific evidence.
+## Saving and runtime allocation
 
-## Citation and document formats
+1. Parse the contract and mode once.
+2. Inventory needed sources once and save a compact claim ledger.
+3. Save a usable main artifact and contract-shaped `result.json` before deep polishing.
+4. Produce one complete draft or authorized revision.
+5. Run one bidirectional reconciliation and targeted repairs.
+6. Run the structural audit and a standalone artifact read; reserve the final portion of the available runtime for these checks and final saving.
 
-Preserve the citation style required by the task. The workflow can support numeric
-styles, author-year styles, and LaTeX/BibTeX workflows when the supplied metadata are
-complete. Unknown venue-specific punctuation or ordering is an explicit limitation, not
-a reason to invent a style specification. Markdown is the default editable manuscript
-when no format is stated; Office, LaTeX, or other formats take precedence when contracted.
+Do not repeatedly regenerate the manuscript and evidence package. Do not let external searching, metadata enrichment, or optional preview generation displace a saved usable result.
 
-## Status and exception behavior
+## Result and artifact exceptions
 
-- **Missing material:** identify the absent input and affected claim/artifact; produce
-  whatever supported main result is possible and normally use `partial`.
-- **Unreadable material or tool failure:** record the actual failed operation and fallback;
-  never describe uninspected content as verified. Keep valid partial files.
-- **Abstract-only source:** restrict claims and locators to the abstract and label the
-  evidence boundary.
-- **Empty bibliography or unverifiable citation:** do not invent replacements from model
-  memory; request or record the specific missing evidence.
-- **Unknown journal format:** preserve the supplied structure and mark only the unknown
-  formatting decision for confirmation.
-- **Unsupported research gap:** narrow it to the supplied corpus or record why it cannot
-  be established; do not claim universal novelty.
-- **Conflict between sources:** retain both versions with locators and avoid silently
-  selecting one; set `partial` if the conflict materially affects the manuscript.
-- **Language switch:** retain claim strength, values, citations, and uncertainty across
-  both versions.
+Preserve `case_id` and every original top-level `output_contract` field and type. Recursively honor implemented nested requirements, item types, and enums. The general provenance fields may be stored only where the schema permits them; if a strict schema forbids them, put scientific traceability in a permitted evidence artifact and record the conflict rather than inventing aliases.
 
-## Optional deterministic audit
+Artifact paths must resolve to real files. Structured-only tasks need no fictitious `introduction_related_work.md`. Inline manuscript strings must remain inline when the schema requires content rather than a path.
 
-Set `SKILL_DIR` to the directory containing the loaded `SKILL.md`, then run:
+Status is requirement-based:
+
+- non-blocking scientific/source limitations can coexist with `success`;
+- an unmet explicit requirement with a usable main artifact requires `partial`;
+- no usable main artifact requires `failed`.
+
+A partial or failed result still identifies the actual problem. Never fabricate a source, citation, completed edit, rendered preview, or experimental result to obtain a success state.
+
+## Structural audit
+
+From the Skill directory:
 
 ```bash
-python3 "$SKILL_DIR/scripts/audit.py" \
-  --case /input/case.json \
-  --result /app/output/result.json \
-  --manuscript /app/output/introduction_related_work.md \
-  --out /app/work/audit.json
+PYTHONUTF8=1 python scripts/audit.py /path/to/output --case /path/to/case.json
 ```
 
-Use `python` instead of `python3` when that is the available interpreter. The auditor
-checks JSON parsing, matching `case_id`, detectable original contract fields and JSON
-Schema-like types, required manuscript presence, audit-related fields, allowed status,
-and obvious unfinished placeholders. It writes a machine-readable report and returns
-nonzero for structural errors; warnings identify items requiring human review.
+Windows PowerShell equivalent:
 
-The auditor cannot judge scientific accuracy, citation completeness, route grouping,
-research-gap validity, prose quality, or whether an arbitrary output-contract encoding
-is semantically correct. Treat it as a final structural aid only. If it is unavailable,
-perform those structural checks manually and continue; do not discard or delay the main
-manuscript.
+```powershell
+$env:PYTHONUTF8 = '1'
+python scripts/audit.py 'C:\path\to\output' --case 'C:\path\to\case.json'
+```
 
-## Self-check and limitations
+The output directory must contain `result.json`. `--case` is recommended because it enables case identity and schema checks.
 
-A successful structural audit is not a benchmark score or proof of factual correctness.
-External lookup may not be available; abstracts may be insufficient for limitation or
-contribution claims; and source excerpts may omit relevant controls or figures. The
-Skill therefore reports concrete evidence boundaries and never fills them with general
-domain knowledge. Scientific review remains necessary for citation coverage, inferred
-limitations, novelty, and contribution strength.
+The auditor checks the implemented JSON-Schema subset: common primitive/container types, object properties and required keys, array items, enums, numeric/string bounds, `additionalProperties: false`, original top-level contract-field retention, result status, resolvable declared artifact paths, and basic status/uncertainty consistency. It does not require a default manuscript for structured-only outputs.
+
+It may warn about unsupported schema constructs or ambiguous artifact declarations; those require manual inspection. It does **not** certify scientific correctness, prose quality, exact paragraph count, citation support, reference metadata, bilingual semantic equivalence, or full JSON Schema compliance.
+
+## Scientific acceptance checks
+
+After the structural audit, manually inspect:
+
+- exact task mode, edit permissions, language, length, and section/paragraph constraints;
+- clean standalone prose without evidence IDs, local locators, workflow commentary, or unnecessary repetition;
+- grouped comparison and bounded gap/contribution logic where requested;
+- every changed or delivered claim against its exact source;
+- citation/reference resolution in both directions;
+- bilingual claim, number, qualifier, and citation alignment where applicable;
+- schema fields and artifact paths not covered by the auditor.
+
+A failed structural check requires repair or an honest partial result. A passed structural check is only a release prerequisite, not proof of scientific validity.
+
+## Validation and examples
+
+`examples/minimal-synthetic.md` demonstrates the compact ledger, clean citation presentation, and requirement-based status. `examples/synthetic-ab.md` illustrates the v2 behavioral contrast on explicitly synthetic text. Neither contains official case material or predicts official scores.
