@@ -1,6 +1,6 @@
 # Synthetic A/B behavior comparison
 
-This is an explicitly synthetic design example, not an official benchmark and not evidence of a score increase. It makes the v2 behavioral change inspectable without embedding prepared answers for any fixed case.
+This is an explicitly synthetic design example, not an official benchmark and not evidence of a score increase. It makes the v3 behavioral change inspectable without embedding prepared answers for any fixed case.
 
 ## Shared synthetic input
 
@@ -19,13 +19,14 @@ The following behaviors are incorrect even if the prose is fluent:
 
 The central failure is not merely verbosity: the output shape exceeds the task, citation presentation is not publication-ready, and evidence roles become difficult to audit.
 
-## Required v2 behavior
+## Required v3 behavior
 
 Requirements profile:
 
 - action: `draft`;
 - modifier: exactly one prose paragraph;
 - comparison: A versus B on condition and explicit limitation;
+- coverage: both supplied routes and their adverse/boundary evidence must map to claim IDs; no recent-work quota is inferred;
 - prohibited additions: universal gap, contributions, extra prose paragraphs, inline audit locators;
 - deliverables: clean paragraph, reference list, compact claim ledger, contract-valid result.
 

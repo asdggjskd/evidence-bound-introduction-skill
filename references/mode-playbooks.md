@@ -7,11 +7,12 @@ Select every action that the task actually requests. Modifiers such as bilingual
 Use when the task asks for new Introduction/Related Work prose.
 
 1. Translate the requested length, section organization, language, and citation style into hard constraints.
-2. For a genuinely full draft, plan background, comparison, gap, and contributions only to the requested extent. For a narrow paragraph or subsection, include only the functions that fit the request.
-3. Build comparison from shared dimensions and grouped works. Use individual summaries only when routes or evidence are incompatible.
-4. Derive a gap only from explicit limitations and bounded inference. If the evidence cannot support one, do not write a generic gap merely to complete a template.
-5. State current-work contributions only at the strength supported by the supplied manuscript or notes.
-6. Save a clean draft before polishing; a reference list may be separate when requested or required by the citation style.
+2. Inventory the whole supplied corpus and establish route, representative/recent-work, comparator, adverse-evidence, and metadata coverage obligations where applicable. Record exclusions instead of silently dropping sources.
+3. For a genuinely full draft, plan background, comparison, gap, and contributions only to the requested extent. For a narrow paragraph or subsection, include only the functions that fit the request. Map every planned paragraph to claim IDs before prose.
+4. Build comparison from shared dimensions and grouped works. Use individual summaries only when routes or evidence are incompatible.
+5. Derive a gap only from explicit limitations and bounded inference. If the evidence cannot support one, do not write a generic gap merely to complete a template.
+6. State current-work contributions only at the strength supported by the supplied manuscript or notes.
+7. Save a clean draft before polishing; a reference list may be separate when requested or required by the citation style.
 
 Never turn a one-paragraph request into multiple prose paragraphs or four rhetorical headings. Never add an unrequested contribution section.
 
@@ -34,6 +35,8 @@ Scientific prose is frozen except where citation editing is explicitly authorize
 For each cited proposition, record `support | partial | mismatch | unresolved`, the exact source locator, and the required action. Add a source only when it supports the proposition, not because it shares a topic. Verify metadata from the same work before using it.
 
 Keep separate records for added, removed, replaced, unresolved, and reference-metadata changes. If an unsupported claim cannot be cited from the available corpus, leave the prose unchanged and report the exact unresolved requirement. Do not attach a non-supporting citation to make coverage appear complete.
+
+For numeric or BibTeX-style output, use `scripts/citation_audit.py` to detect mechanical unresolved/orphan keys and metadata-table gaps. Review every diagnostic before editing. For author–year output, manually match the author/year pair and proposition unless a reliable local parser is already available.
 
 ## Citation audit without edit permission
 
