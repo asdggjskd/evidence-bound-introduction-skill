@@ -1,4 +1,4 @@
-# Minimal synthetic v2 example
+# Minimal synthetic v4 example
 
 All works, values, and requirements below are synthetic. This example tests task shape and traceability; it is not domain knowledge or an official case.
 

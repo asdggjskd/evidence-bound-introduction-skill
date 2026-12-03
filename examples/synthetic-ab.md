@@ -1,6 +1,6 @@
 # Synthetic A/B behavior comparison
 
-This is an explicitly synthetic design example, not an official benchmark and not evidence of a score increase. It makes the v2 behavioral change inspectable without embedding prepared answers for any fixed case.
+This is an explicitly synthetic design example, not an official benchmark and not evidence of a score increase. It makes the v4 behavioral change inspectable without embedding prepared answers for any fixed case.
 
 ## Shared synthetic input
 
@@ -15,11 +15,13 @@ The following behaviors are incorrect even if the prose is fluent:
 - writing citations such as `[S1, local file, section 2]` in the manuscript;
 - adding “the supplied excerpt does not prove…” as repeated workflow commentary;
 - deriving a universal novelty claim from two sources;
-- duplicating every source summary in source notes, grouping notes, gap notes, and an audit table.
+- duplicating every source summary in source notes, grouping notes, gap notes, and an audit table;
+- delaying a complete manuscript while perfecting auxiliary tables or rendering every PDF page;
+- polishing prose by introducing new claims or changing citation meaning.
 
 The central failure is not merely verbosity: the output shape exceeds the task, citation presentation is not publication-ready, and evidence roles become difficult to audit.
 
-## Required v2 behavior
+## Required v4 behavior
 
 Requirements profile:
 
@@ -27,7 +29,8 @@ Requirements profile:
 - modifier: exactly one prose paragraph;
 - comparison: A versus B on condition and explicit limitation;
 - prohibited additions: universal gap, contributions, extra prose paragraphs, inline audit locators;
-- deliverables: clean paragraph, reference list, compact claim ledger, contract-valid result.
+- deliverables: clean paragraph, reference list, compact claim ledger, contract-valid result;
+- workflow: acquire page-located evidence, save the complete paragraph early, then perform one correctness-preserving argument-polish pass.
 
 Clean manuscript paragraph:
 
