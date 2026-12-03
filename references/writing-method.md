@@ -11,39 +11,14 @@ A source catalog establishes identity and access, not scientific findings:
 | S1 | only fields verified in the same work | supplied path | pages/sections actually read | full_text / abstract_only / bibliographic_only |
 | C0 | current manuscript or notes | supplied path | relevant sections/tables | current_work |
 
-## Coverage obligations and source selection
+Use one claim-centric ledger instead of repeating each source in several tables:
 
-Inventory the entire supplied corpus before selecting citations. Deduplicate identical works and record metadata conflicts rather than silently choosing a convenient record. For each source, identify its actual role from content: foundational method, representative route, direct comparator, recent progress, supporting context, adverse evidence, or irrelevant/duplicate material.
-
-Coverage is need-driven, not quota-driven. Build obligations from:
-
-- routes and mechanisms required to understand the current manuscript;
-- direct baselines, comparators, datasets, metrics, and conditions used in current-work claims;
-- key/representative works and recent progress explicitly requested or present in the corpus;
-- adverse, null, conflicting, or scope-limiting findings that affect the argument;
-- required authors, year, title, venue, DOI, and citation/reference format.
-
-A work is recent only when its verified date is recent relative to the manuscript/corpus context. A work is key or representative only when the task, current manuscript, citation network, or actual content supports that role. Do not infer importance from a filename or recency alone.
-
-Use a compact coverage table:
-
-| obligation | candidate sources | selected claim IDs | manuscript location | status | exclusion/limitation reason |
+| claim ID | manuscript anchor / short proposition | type | source + exact locator | support | qualifier or repair |
 |---|---|---|---|---|---|
-
-Every excluded source receives a short reason when it was required, representative, or initially selected. Irrelevant and truly duplicate items need only concise deduplication/exclusion entries. Do not cite the whole corpus mechanically and do not hide adverse evidence.
-
-## Sentence-level evidence graph
-
-Use one claim-centric graph instead of repeating each source in several tables. Each row must be specific enough to generate or audit a sentence without reopening the source for basic slots:
-
-| claim ID | rhetorical role | subject / condition / comparator / metric | source + exact locator | support | citation key | qualifier or repair |
-|---|---|---|---|---|---|---|
-| L1 | route comparison | route A / condition X / baseline B / metric Q | S1, section/table/page | direct | [1] | preserve condition and units |
-| G1 | gap inference | supplied routes and shared limitation | L1, L3 | inferred | adjacent cited claims | supplied-corpus boundary |
-| C1 | current contribution | current method/result and its actual comparator | C0, section/table/figure | direct | current-work evidence | no unsupported superiority |
-| E1 | edit operation | original sentence and authorized change | original + source | operation | affected citation | before/after or unresolved |
-
-For each planned paragraph, list its rhetorical role and claim IDs before prose. Do not write a result sentence with missing comparator, condition, metric, or qualifier when the source supplies those slots. If a slot is absent in the source, do not fill it by inference; decide whether the narrower proposition is useful or the requirement remains unmet.
+| L1 | related-work proposition | external fact | S1, section/table/page | direct / partial / unsupported | condition or citation repair |
+| G1 | bounded gap proposition | gap inference | L1, L3 | inferred | evidence boundary |
+| C1 | current-work contribution | current work | C0, section/table/figure | direct / partial | permitted claim strength |
+| E1 | revision or citation operation | edit | original sentence + source | operation | before/after or unresolved |
 
 Locators and claim IDs stay in this ledger, not in a clean manuscript unless explicitly requested. Grouping notes, gap chains, and contribution maps cite claim IDs instead of duplicating source summaries.
 
@@ -99,10 +74,6 @@ Quotations must be exact and short. Paraphrases must not be placed in quotation 
 ## Citation and metadata integrity
 
 For each citation, verify proposition-level support, not topical similarity. For each reference, verify metadata from the same work. Never guess authors, year, title, venue, DOI, URL, volume, or pages. If required metadata is unavailable, omit only the unavailable field when the style permits and disclose the unmet requirement externally; otherwise use `partial`.
-
-Cross-check author spelling/order, year, title, venue, and persistent identifier across the source and reference entry. Duplicate records with the same verified identity must not inflate coverage. Conflicting years or venues remain unresolved until the same work supplies evidence; never select the more convenient value silently.
-
-Record compact coverage counts where useful: supplied items, unique works, selected works, cited works, unresolved citations, orphan references, and unfulfilled explicit coverage obligations. These are audit counts, not quality scores.
 
 Maintain these bidirectional checks:
 

@@ -1,4 +1,4 @@
-# Minimal synthetic v3 example
+# Minimal synthetic v2 example
 
 All works, values, and requirements below are synthetic. This example tests task shape and traceability; it is not domain knowledge or an official case.
 
@@ -38,25 +38,16 @@ Source catalog:
 | S2 | Synthetic route B note | supplied note, results and limitations sections | full_text |
 | C0 | Current-work synthetic note | supplied method and ablation sections | current_work |
 
-Coverage obligations:
+Claim ledger:
 
-| obligation | candidate sources | selected claims | location | status | reason |
+| ID | manuscript anchor / proposition | type | locator | support | qualifier or repair |
 |---|---|---|---|---|---|
-| compare routes A and B | S1, S2 | L1–L3 | paragraph 1 | fulfilled | both required routes covered |
-| retain evaluation/cost/coverage boundaries | S1, S2 | L1–L3 | paragraphs 1–2 | fulfilled | adverse and scope evidence retained |
-| align current method and ablation | C0 | C1, C2 | paragraph 2 | fulfilled | no unreported real-data result added |
-| recent-work or DOI coverage | none | none | not applicable | not requested | no quota or metadata invented |
-
-Sentence-level claim graph:
-
-| ID | role | subject / condition / comparator / metric | locator | support | citation | qualifier or repair |
-|---|---|---|---|---|---|---|
-| L1 | route comparison | A / X / its baseline / improvement | S1 results | direct | [1] | condition X only |
-| L2 | source boundary | A / cost not measured | S1 limitations | direct | [1] | do not infer high cost |
-| L3 | route comparison | B / Y / faster inference and limited coverage | S2 results and limitations | direct | [2] | condition Y only |
-| G1 | gap inference | supplied routes / condition and coverage limits | L1–L3 | inferred | [1], [2] | supplied corpus only |
-| C1 | current contribution | method M | C0 method | direct | [3] | no novelty claim |
-| C2 | current contribution | synthetic ablation | C0 ablation | direct | [3] | no real-data claim |
+| L1 | paragraph 1: A improves over baseline | external fact | S1 results | direct | condition X only |
+| L2 | paragraph 1: A has no cost result | source boundary | S1 limitations | direct | do not infer high cost |
+| L3 | paragraph 1: B is faster with limited coverage | external fact | S2 results and limitations | direct | condition Y only |
+| G1 | paragraph 2: bounded corpus gap | gap inference | L1–L3 | inferred | supplied corpus only |
+| C1 | paragraph 2: method M is used | current work | C0 method | direct | no novelty claim |
+| C2 | paragraph 2: synthetic ablation is reported | current work | C0 ablation | direct | no real-data claim |
 
 Gap chain: `L1–L3 → bounded condition/coverage limitation → M plus synthetic ablation → C1/C2`. No separate source-by-source retelling is needed.
 
