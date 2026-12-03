@@ -1,6 +1,6 @@
 # Runtime, dependencies, exceptions, and audit usage
 
-Skill version 4.0.0.
+Skill version 2.0.0.
 
 ## Invocation
 
@@ -24,19 +24,16 @@ No package installation, network access, external search, or mandatory script pi
 
 Use an available PDF/Markdown/Office parser when necessary. If one parser fails, an available alternative may be tried once. Record inaccessible pages, abstract-only evidence, missing metadata, and unavailable optional previews. Do not spend the writing budget on dependency installation when a readable supplied representation exists.
 
-For PDF inputs, prefer the preinstalled `pdftotext -layout` and selective `pdftoppm` rendering described in `references/source-acquisition.md`. These tools require no Python package installation. If unavailable, use an existing runtime parser/render fallback once and record the limitation. Do not install a large document stack merely to avoid an honest partial result.
-
 `scripts/audit.py` uses only the Python standard library. Run it with UTF-8 mode when the host locale is uncertain.
 
 ## Saving and runtime allocation
 
 1. Parse the contract and mode once.
-2. Acquire readable source extracts and page locators; render only ambiguous needed pages.
-3. Save a compact claim ledger and a complete contract-shaped main artifact before deep polishing.
-4. Perform one claim-support check, one standalone argument-polish pass, and targeted evidence repairs.
-5. Run the structural audit and a standalone artifact read; reserve the final portion of the available runtime for these checks and final saving.
-
-As a guide, use roughly the first quarter of the budget for acquisition/planning, have a complete draft by about three-fifths, and preserve the final portion for verification/polish. If behind schedule, shorten optional evidence narration rather than omitting required scientific elements.
+2. Inventory needed sources once and save a compact claim ledger.
+3. Save a usable main artifact and contract-shaped `result.json` before deep polishing.
+4. Produce one complete draft or authorized revision.
+5. Run one bidirectional reconciliation and targeted repairs.
+6. Run the structural audit and a standalone artifact read; reserve the final portion of the available runtime for these checks and final saving.
 
 Do not repeatedly regenerate the manuscript and evidence package. Do not let external searching, metadata enrichment, or optional preview generation displace a saved usable result.
 
@@ -82,9 +79,7 @@ After the structural audit, manually inspect:
 - exact task mode, edit permissions, language, length, and section/paragraph constraints;
 - clean standalone prose without evidence IDs, local locators, workflow commentary, or unnecessary repetition;
 - grouped comparison and bounded gap/contribution logic where requested;
-- every changed or delivered claim against its exact source and physical page/table/figure locator;
-- PDF metadata and numerical table values against extracted text and, when needed, the rendered page;
-- the argument-polish pass against the verified draft to detect scientific drift;
+- every changed or delivered claim against its exact source;
 - citation/reference resolution in both directions;
 - bilingual claim, number, qualifier, and citation alignment where applicable;
 - schema fields and artifact paths not covered by the auditor.
@@ -93,4 +88,4 @@ A failed structural check requires repair or an honest partial result. A passed 
 
 ## Validation and examples
 
-`examples/minimal-synthetic.md` demonstrates the compact ledger, clean citation presentation, and requirement-based status. `examples/synthetic-ab.md` illustrates the v4 behavioral contrast on explicitly synthetic text. Neither contains official case material or predicts official scores.
+`examples/minimal-synthetic.md` demonstrates the compact ledger, clean citation presentation, and requirement-based status. `examples/synthetic-ab.md` illustrates the v2 behavioral contrast on explicitly synthetic text. Neither contains official case material or predicts official scores.
